@@ -12,11 +12,17 @@ dependencies = [
     "beautifulsoup4",
     "lxml",
     "pandas",
-    "numpy",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest"]
 
 [project.scripts]
 banks-etl = "banks_etl.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
