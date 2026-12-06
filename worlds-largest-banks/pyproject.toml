@@ -15,5 +15,8 @@ dependencies = [
     "numpy",
 ]
 
+[project.scripts]
+banks-etl = "banks_etl.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
