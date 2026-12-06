@@ -1,39 +1,42 @@
 """Run the full ETL: extract -> transform -> load -> queries."""
 
+import logging
 import sqlite3
 
 from banks_etl import config
 from banks_etl.extract import extract
 from banks_etl.load import load_to_csv, load_to_db, run_query
-from banks_etl.logger import log_progress
+from banks_etl.logger import setup_logging
 from banks_etl.transform import transform
+
+logger = logging.getLogger(__name__)
 
 
 def run():
+    setup_logging()
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    log_progress("Preliminaries complete. Initiating ETL process")
+    logger.info("Preliminaries complete. Initiating ETL process")
 
     df = extract(config.URL, config.TABLE_ATTRIBS)
-    log_progress("Data extraction complete. Initiating Transformation process")
+    logger.info("Data extraction complete. Initiating Transformation process")
 
     df = transform(df, config.EXCHANGE_RATE_CSV)
-    print(df)
-    log_progress("Data transformation complete. Initiating Loading process")
+    logger.info("Data transformation complete. Initiating Loading process")
 
     load_to_csv(df, config.OUTPUT_CSV)
-    log_progress("Data saved to CSV file")
+    logger.info("Data saved to CSV file")
 
     sql_connection = sqlite3.connect(config.DB_PATH)
-    log_progress("SQL Connection initiated")
+    logger.info("SQL Connection initiated")
 
     load_to_db(df, sql_connection, config.TABLE_NAME)
-    log_progress("Data loaded to Database as a table, Executing queries")
+    logger.info("Data loaded to Database as a table, Executing queries")
 
     table = config.TABLE_NAME
     run_query(f"SELECT * FROM {table}", sql_connection)
     run_query(f"SELECT AVG(MC_GBP_Billion) FROM {table}", sql_connection)
     run_query(f"SELECT Name FROM {table} LIMIT 5", sql_connection)
-    log_progress("Process Complete")
+    logger.info("Process Complete")
 
     sql_connection.close()
-    log_progress("Server Connection closed")
+    logger.info("Server Connection closed")

@@ -14,6 +14,10 @@ def load_to_db(df, sql_connection, table_name):
 
 
 def run_query(query_statement, sql_connection):
-    """Print the query and its result."""
-    print(query_statement)
-    print(pd.read_sql(query_statement, sql_connection))
+    """Run a query and print the statement and its result.
+
+    Query results are program output, so they go to the terminal with
+    print(); the log file only records the pipeline stages.
+    """
+    result = pd.read_sql(query_statement, sql_connection)
+    print(f"\n{query_statement}\n{result.to_string()}")
