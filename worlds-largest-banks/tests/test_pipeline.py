@@ -49,11 +49,16 @@ def test_pipeline_returns_1_on_failure(offline, tmp_path):
     bad_rates = tmp_path / "rates.csv"
     bad_rates.write_text("Currency,Rate\nEUR,0.93\n")  # GBP and INR missing
 
-    exit_code = main([
-        "--output-dir", str(tmp_path / "output"),
-        "--log-file", str(tmp_path / "etl.log"),
-        "--exchange-rates", str(bad_rates),
-    ])
+    exit_code = main(
+        [
+            "--output-dir",
+            str(tmp_path / "output"),
+            "--log-file",
+            str(tmp_path / "etl.log"),
+            "--exchange-rates",
+            str(bad_rates),
+        ]
+    )
 
     assert exit_code == 1
     assert "Pipeline failed: DataValidationError" in (tmp_path / "etl.log").read_text()

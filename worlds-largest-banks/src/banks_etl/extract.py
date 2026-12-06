@@ -45,7 +45,9 @@ def find_table(soup: BeautifulSoup, heading: str) -> Tag:
     raise ExtractionError(f"Table under heading '{heading}' not found")
 
 
-def parse_table(html: str, table_attribs: list[str], heading: str = config.TABLE_HEADING) -> pd.DataFrame:
+def parse_table(
+    html: str, table_attribs: list[str], heading: str = config.TABLE_HEADING
+) -> pd.DataFrame:
     """Parse the bank name and market cap (USD billion) from the page HTML."""
     soup = BeautifulSoup(html, "lxml")
     table = find_table(soup, heading)

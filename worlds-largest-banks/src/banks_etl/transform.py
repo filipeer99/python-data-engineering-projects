@@ -15,10 +15,14 @@ def load_exchange_rates(csv_path: Path) -> dict[str, float]:
     rates_df = pd.read_csv(csv_path)
 
     if list(rates_df.columns) != ["Currency", "Rate"]:
+        found = list(rates_df.columns)
         raise DataValidationError(
-            f"Exchange rate file must have columns ['Currency', 'Rate'], got {list(rates_df.columns)}"
+            f"Exchange rate file must have columns ['Currency', 'Rate'], got {found}"
         )
-    rates = rates_df.set_index("Currency")["Rate"].astype(float).to_dict()
+    rates = {
+        str(cur): float(rate)
+        for cur, rate in zip(rates_df["Currency"], rates_df["Rate"], strict=True)
+    }
 
     invalid = {cur: rate for cur, rate in rates.items() if rate <= 0}
     if invalid:

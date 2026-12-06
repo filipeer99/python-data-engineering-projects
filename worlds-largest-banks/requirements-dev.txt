@@ -1,3 +1,7 @@
-# Development tools (tests, lint). Installs the runtime dependencies too.
+# Development tools (tests, lint, type checking). Installs the runtime dependencies too.
 -r requirements.txt
 pytest==9.2.0
+ruff==0.17.6
+mypy==2.4.1
+pandas-stubs==3.1.2.261202
+types-requests==2.33.0.20261030

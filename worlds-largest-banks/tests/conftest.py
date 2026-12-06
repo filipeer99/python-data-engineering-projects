@@ -22,6 +22,11 @@ TOP_10_BANKS = [
 
 
 @pytest.fixture
+def top_10_banks() -> list[str]:
+    return TOP_10_BANKS
+
+
+@pytest.fixture
 def page_html() -> str:
     """Trimmed copy of the archived Wikipedia page (no network needed)."""
     return (FIXTURES / "largest_banks_snippet.html").read_text(encoding="utf-8")

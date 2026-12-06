@@ -20,7 +20,9 @@ def validate_banks(df: pd.DataFrame, required_columns: list[str]) -> None:
     if df[required_columns].isna().any().any():
         problems.append("Null values found")
     if df["Name"].duplicated().any():
-        problems.append(f"Duplicated bank names: {df.loc[df['Name'].duplicated(), 'Name'].tolist()}")
+        problems.append(
+            f"Duplicated bank names: {df.loc[df['Name'].duplicated(), 'Name'].tolist()}"
+        )
 
     numeric_cols = [c for c in required_columns if c != "Name"]
     for col in numeric_cols:

@@ -11,8 +11,7 @@ SQL_DIR = PROJECT_ROOT / "sql"
 
 # Archived snapshot, so the table layout never changes
 URL = (
-    "https://web.archive.org/web/20230908091635/"
-    "https://en.wikipedia.org/wiki/List_of_largest_banks"
+    "https://web.archive.org/web/20230908091635/https://en.wikipedia.org/wiki/List_of_largest_banks"
 )
 TABLE_ATTRIBS = ["Name", "MC_USD_Billion"]
 TABLE_HEADING = "By market capitalization"  # section title right above the table

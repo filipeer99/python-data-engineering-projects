@@ -29,7 +29,9 @@ def run(
 
     # Transform
     df = transform(df, exchange_rate_csv, config.TARGET_CURRENCIES)
-    output_columns = config.TABLE_ATTRIBS + [f"MC_{cur}_Billion" for cur in config.TARGET_CURRENCIES]
+    output_columns = config.TABLE_ATTRIBS + [
+        f"MC_{cur}_Billion" for cur in config.TARGET_CURRENCIES
+    ]
     validate_banks(df, output_columns)
     logger.info("Data transformation complete. Initiating Loading process")
 

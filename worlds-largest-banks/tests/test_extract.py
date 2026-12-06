@@ -4,16 +4,15 @@ import requests
 from banks_etl import extract as extract_module
 from banks_etl.exceptions import ExtractionError
 from banks_etl.extract import extract, fetch_html, parse_table
-from conftest import TOP_10_BANKS
 
 COLUMNS = ["Name", "MC_USD_Billion"]
 
 
-def test_parse_table_returns_top_10_banks(page_html):
+def test_parse_table_returns_top_10_banks(page_html, top_10_banks):
     df = parse_table(page_html, COLUMNS)
 
     assert list(df.columns) == COLUMNS
-    assert df["Name"].tolist() == TOP_10_BANKS
+    assert df["Name"].tolist() == top_10_banks
     assert df.loc[0, "MC_USD_Billion"] == 432.92
     assert df["MC_USD_Billion"].dtype == float
 
@@ -36,7 +35,8 @@ def test_parse_table_handles_thousands_separator():
         ("<h2>Other section</h2><table></table>", "not found"),
         ("<h2>By market capitalization</h2><table><tr><th>Rank</th></tr></table>", "no data rows"),
         (
-            "<h2>By market capitalization</h2><table><tr><td>1</td><td>X</td><td>n/a</td></tr></table>",
+            "<h2>By market capitalization</h2>"
+            "<table><tr><td>1</td><td>X</td><td>n/a</td></tr></table>",
             "Invalid market cap",
         ),
     ],

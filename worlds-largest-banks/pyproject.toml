@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "ruff", "mypy", "pandas-stubs", "types-requests"]
 
 [project.scripts]
 banks-etl = "banks_etl.cli:main"
@@ -26,3 +26,24 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes: unused imports/variables, undefined names
+    "I",       # isort: import order
+    "UP",      # pyupgrade: modern Python syntax
+    "B",       # flake8-bugbear: likely bugs
+    "SIM",     # flake8-simplify
+    "N",       # pep8-naming
+    "PTH",     # prefer pathlib over os.path / open()
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]

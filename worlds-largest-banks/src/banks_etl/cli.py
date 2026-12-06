@@ -18,23 +18,32 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         description="ETL pipeline for the world's largest banks by market capitalization.",
     )
     parser.add_argument(
-        "--output-dir", type=Path, default=config.OUTPUT_DIR,
+        "--output-dir",
+        type=Path,
+        default=config.OUTPUT_DIR,
         help="folder for the CSV and SQLite outputs (default: %(default)s)",
     )
     parser.add_argument(
-        "--exchange-rates", type=Path, default=config.EXCHANGE_RATE_CSV,
+        "--exchange-rates",
+        type=Path,
+        default=config.EXCHANGE_RATE_CSV,
         help="CSV file with Currency,Rate columns (default: %(default)s)",
     )
     parser.add_argument(
-        "--log-file", type=Path, default=config.LOG_FILE,
+        "--log-file",
+        type=Path,
+        default=config.LOG_FILE,
         help="log file, appended on every run (default: %(default)s)",
     )
     parser.add_argument(
-        "--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"],
+        "--log-level",
+        default="INFO",
+        choices=["DEBUG", "INFO", "WARNING", "ERROR"],
         help="minimum level shown in the logs (default: %(default)s)",
     )
     parser.add_argument(
-        "--skip-queries", action="store_true",
+        "--skip-queries",
+        action="store_true",
         help="load the data but do not run the SQL queries",
     )
     return parser.parse_args(argv)

@@ -12,7 +12,11 @@ def test_transform_adds_converted_columns(banks_df, rates_csv):
     df = transform(banks_df, rates_csv, ["GBP", "EUR", "INR"])
 
     assert list(df.columns) == [
-        "Name", "MC_USD_Billion", "MC_GBP_Billion", "MC_EUR_Billion", "MC_INR_Billion",
+        "Name",
+        "MC_USD_Billion",
+        "MC_GBP_Billion",
+        "MC_EUR_Billion",
+        "MC_INR_Billion",
     ]
     jpm = df.iloc[0]
     assert jpm["MC_GBP_Billion"] == 346.34
