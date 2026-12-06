@@ -14,6 +14,13 @@ URL = (
     "https://en.wikipedia.org/wiki/List_of_largest_banks"
 )
 TABLE_ATTRIBS = ["Name", "MC_USD_Billion"]
+TABLE_HEADING = "By market capitalization"  # section title right above the table
+EXPECTED_ROWS = 10
+
+# HTTP settings
+REQUEST_TIMEOUT = 30  # seconds
+MAX_RETRIES = 3
+USER_AGENT = "banks-etl/0.1 (data engineering portfolio project)"
 
 EXCHANGE_RATE_CSV = DATA_DIR / "raw" / "exchange_rate.csv"
 OUTPUT_CSV = OUTPUT_DIR / "Largest_banks_data.csv"
