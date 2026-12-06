@@ -22,3 +22,7 @@ pip install -r requirements.txt
 ```
 
 Then follow the instructions in the project's own README.
+
+## License
+
+[MIT](./LICENSE)

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "banks-etl"
 version = "0.1.0"
 description = "ETL pipeline for the world's largest banks by market capitalization"
 requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Filipe Elias Ribeiro" }]
 dependencies = [
     "requests",
     "beautifulsoup4",
