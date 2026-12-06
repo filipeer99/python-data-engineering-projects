@@ -7,6 +7,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
 OUTPUT_DIR = DATA_DIR / "output"
 LOG_DIR = PROJECT_ROOT / "logs"
+SQL_DIR = PROJECT_ROOT / "sql"
 
 # Archived snapshot, so the table layout never changes
 URL = (
