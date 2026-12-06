@@ -9,12 +9,9 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from banks_etl import config
+from banks_etl.exceptions import ExtractionError
 
 logger = logging.getLogger(__name__)
-
-
-class ExtractionError(Exception):
-    """Raised when the page cannot be downloaded or the table cannot be parsed."""
 
 
 def fetch_html(url: str) -> str:

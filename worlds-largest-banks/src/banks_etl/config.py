@@ -23,6 +23,8 @@ MAX_RETRIES = 3
 USER_AGENT = "banks-etl/0.1 (data engineering portfolio project)"
 
 EXCHANGE_RATE_CSV = DATA_DIR / "raw" / "exchange_rate.csv"
+# Currencies to convert to, in the column order of the output
+TARGET_CURRENCIES = ["GBP", "EUR", "INR"]
 OUTPUT_CSV = OUTPUT_DIR / "Largest_banks_data.csv"
 DB_PATH = OUTPUT_DIR / "Banks.db"
 TABLE_NAME = "Largest_banks"
