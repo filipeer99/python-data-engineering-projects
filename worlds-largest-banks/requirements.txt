@@ -1,0 +1,8 @@
+# Dependências do projeto World's Largest Banks (ETL)
+# datetime, sqlite3 e logging já vêm com o Python, não entram aqui.
+
+requests==2.34.2        # acessa a página (extract)
+beautifulsoup4==4.15.0  # webscraping com BeautifulSoup (import bs4)
+lxml==6.2.1             # parser HTML usado pelo BeautifulSoup
+pandas==3.1.2           # processa os dados, salva CSV e conversa com o banco
+numpy==2.5.5            # arredondamento (transform)

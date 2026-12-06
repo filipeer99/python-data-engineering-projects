@@ -1,0 +1,20 @@
+# Virtual environments (any folder)
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Local environment variables
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
